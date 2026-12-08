@@ -2,6 +2,7 @@ package com.joinmeds.respository;
 
 import com.joinmeds.model.JoinMedsOrgJobDetails;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 
 import java.util.List;
 import java.util.Optional;
@@ -13,5 +14,10 @@ public interface JoinMedsOrgJobDetailsRepository extends JpaRepository<JoinMedsO
     List<JoinMedsOrgJobDetails> findByHiringForContainingIgnoreCase(String keyword);
     List<JoinMedsOrgJobDetails> findByOrgId(UUID orgId);
 
+    @Query("""
+        SELECT j FROM JoinMedsOrgJobDetails j
+        ORDER BY j.createdAt DESC NULLS LAST
+    """)
+    List<JoinMedsOrgJobDetails> findAllLatestFirst();
 
 }
