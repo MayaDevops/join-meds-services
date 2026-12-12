@@ -60,7 +60,7 @@ public class JoinMedsOrgJobDetailsService {
        joinOrgJobDetails.setPayTo(request.getPayTo());
        joinOrgJobDetails.setPayRange(request.getPayRange());
        joinOrgJobDetails.setJobDesc(request.getJobDesc());
-      // joinOrgJobDetails.setCreatedAt(LocalDateTime.now());
+       joinOrgJobDetails.setCreatedAt(LocalDateTime.now());
        joinOrgJobDetails.setIsActive(true);
 
        joinOrgJobDetailsRepository.save(joinOrgJobDetails);
@@ -131,7 +131,7 @@ public class JoinMedsOrgJobDetailsService {
 
     }
     public List<JoinMedsOrgJobDetailsResDTO> fetchAll() {
-        List<JoinMedsOrgJobDetails> entities = joinOrgJobDetailsRepository.findAll();
+        List<JoinMedsOrgJobDetails> entities = joinOrgJobDetailsRepository.findAllLatestFirst();
 
         if (entities.isEmpty()) {
             throw new NoSuchElementException("No job applications found.");
